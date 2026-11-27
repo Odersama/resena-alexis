@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reseña para Alexis</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;color:#1e1e1e;text-align:center}
+  header{background:#c81e2d;color:#fff;padding:28px 16px}
+  header h1{margin:0;font-size:1.6rem}
+  header h1 span{color:#ffc400}
+  main{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+  ol{text-align:left;padding-left:1.3em;line-height:1.5}
+  textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:12px;border:2px solid #ddd;border-radius:10px;min-height:110px}
+  button{margin-top:16px;width:100%;padding:18px;font-size:1.2rem;font-weight:700;border:0;border-radius:12px;background:#c81e2d;color:#fff}
+  .ok{display:none;margin-top:12px;color:#1a7f37;font-weight:600}
+  .stars{font-size:2rem;margin:8px 0}
+</style>
+</head>
+<body>
+<header><h1>¿Te atendió <span>Alexis</span>?</h1></header>
+<main>
+  <div class="stars">⭐⭐⭐⭐⭐</div>
+  <ol>
+    <li>Revisa o cambia el texto (es tuyo).</li>
+    <li>Pulsa el botón: se copia y se abre Google.</li>
+    <li>Elige las estrellas, <b>mantén pulsado el cuadro y pega</b>.</li>
+  </ol>
+  <textarea id="txt">Me atendió Alexis y fue muy amable. </textarea>
+  <button id="btn">Copiar y escribir reseña</button>
+  <p class="ok" id="ok">✅ Texto copiado. ¡Ahora pégalo en Google!</p>
+</main>
+<script>
+const URL_RESENA = "https://search.google.com/local/writereview?placeid=ChIJtxn5mMDFDQ0R2ZOVr3mEljc";
+document.getElementById("btn").addEventListener("click", async () => {
+  const t = document.getElementById("txt");
+  try { await navigator.clipboard.writeText(t.value); }
+  catch (e) { t.select(); document.execCommand("copy"); }
+  document.getElementById("ok").style.display = "block";
+  setTimeout(() => { location.href = URL_RESENA; }, 700);
+});
+</script>
+</body>
+</html>
