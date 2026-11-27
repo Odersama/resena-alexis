@@ -27,10 +27,42 @@
     <li>Elige las estrellas, <b>mantén pulsado el cuadro y pega</b>.</li>
   </ol>
   <textarea id="txt">Me atendió Alexis y fue muy amable. </textarea>
+  <p><a href="#" id="otra" style="color:#c81e2d">🔄 Darme otra frase</a></p>
   <button id="btn">Copiar y escribir reseña</button>
   <p class="ok" id="ok">✅ Texto copiado. ¡Ahora pégalo en Google!</p>
 </main>
 <script>
+const INICIOS = [
+  "Me atendió Alexis", "Hoy me atendió Alexis", "Nos atendió Alexis",
+  "Alexis nos atendió", "Tuve la suerte de que me atendiera Alexis",
+  "Muy buena experiencia con Alexis", "Quiero destacar a Alexis",
+  "Gran atención de Alexis", "Mención especial para Alexis",
+  "Alexis me atendió"
+];
+const MEDIOS = [
+  "y fue muy amable", "y fue súper atento", "con muchísima simpatía",
+  "y lo hizo genial", "con una sonrisa de principio a fin",
+  "y fue rapidísimo", "y fue muy profesional", "y nos trató de maravilla",
+  "y nos ayudó a elegir", "con mucha paciencia", "y fue un encanto",
+  "y fue muy cercano"
+];
+const CIERRES = [
+  ". ¡Repetiré!", ". Así da gusto.", ". ¡Gracias!", ". Muy recomendable.",
+  ". Volveremos seguro.", ". ¡Un 10!", ". Se nota que le gusta lo que hace.",
+  ". Todo perfecto.", ". ¡Gracias por el trato!", ". Da gusto venir así.",
+  "."
+];
+// Elige una combinación usando la hora actual (timestamp) mezclada con azar
+function frase() {
+  let s = (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
+  const pick = (arr) => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return arr[s % arr.length]; };
+  return pick(INICIOS) + " " + pick(MEDIOS) + pick(CIERRES) + " ";
+}
+document.getElementById("txt").value = frase();
+document.getElementById("otra").addEventListener("click", (e) => {
+  e.preventDefault();
+  document.getElementById("txt").value = frase();
+});
 const URL_RESENA = "https://search.google.com/local/writereview?placeid=ChIJtxn5mMDFDQ0R2ZOVr3mEljc";
 document.getElementById("btn").addEventListener("click", async () => {
   const t = document.getElementById("txt");
